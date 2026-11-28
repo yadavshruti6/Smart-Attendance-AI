@@ -44,6 +44,23 @@ Three services start automatically:
 
 ---
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    User([Teacher / webcam]) --> Client[React Frontend\n:5173]
+    Client -->|REST + JWT| Server[Express API\n:5000]
+    Server -->|JWT verify\nbcrypt passwords| Mongo[(MongoDB\nTeachers, Students,\nAttendance)]
+    Server -->|HTTP| FaceAPI[Python Face API\nFlask :5001]
+    FaceAPI -->|InsightFace buffalo_l\n512-dim embeddings| FaceAPI
+    Server -->|face embeddings| Mongo
+    Client -->|CSV download| Server
+```
+
+**Request flow:** the React client calls the Express API with a JWT (issued at login). For face attendance, the API forwards the camera frame to the Python service, which detects faces with InsightFace `buffalo_l`, extracts 512-dim embeddings, and matches them against enrolled students by cosine similarity. Matches above the 0.5 threshold are written to MongoDB as attendance records.
+
+---
+
 ## Prerequisites
 
 | Requirement | Version | Notes |
@@ -59,8 +76,8 @@ Three services start automatically:
 
 ### 1. Clone the repository
 ```bash
-git clone <repository-url>
-cd smart-attendance
+git clone https://github.com/yadavshruti6/Smart-Attendance-AI.git
+cd Smart-Attendance-AI
 ```
 
 ### 2. Install all dependencies at once
@@ -422,6 +439,16 @@ python-dotenv  ← Auto-loads server/.env at startup
 |----------|-------------|---------|
 | `VITE_API_URL` | Node.js API base URL | `http://localhost:5000/api` |
 | `VITE_API_BASE_URL` | Node.js origin (for photo URLs) | `http://localhost:5000` |
+
+---
+
+## About Me
+
+**Shruti Yadav** — B.Tech (ECE), IIIT Kota, graduating May 2027
+
+* 💼 [LinkedIn](https://www.linkedin.com/in/shruti-yadav-57108a2a3/)
+* 💻 [GitHub](https://github.com/yadavshruti6)
+* 🧩 [LeetCode](https://leetcode.com/u/shrutiyadav7533gmaicom/) — 887 problems solved
 
 ---
 
