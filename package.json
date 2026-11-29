@@ -11,7 +11,9 @@
     "start:client": "cd student-attendance-system/client && npm run dev",
     "dev": "concurrently --kill-others-on-fail -n \"PYTHON,SERVER,CLIENT\" -c \"yellow,blue,green\" \"npm run start:python\" \"npm run start:server\" \"npm run start:client\"",
     "start": "concurrently --kill-others-on-fail -n \"PYTHON,SERVER,CLIENT\" -c \"yellow,blue,green\" \"npm run start:python\" \"cd student-attendance-system/server && npm start\" \"cd student-attendance-system/client && npm run preview\"",
-    "build:client": "cd student-attendance-system/client && npm run build"
+    "build:client": "cd student-attendance-system/client && npm run build",
+    "test": "cd student-attendance-system/server && npm test",
+    "test:server": "cd student-attendance-system/server && npm test"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
