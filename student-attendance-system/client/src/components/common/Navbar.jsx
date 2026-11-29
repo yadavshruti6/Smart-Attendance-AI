@@ -1,9 +1,9 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Search, User } from 'lucide-react';
+import { Menu, Search, User } from 'lucide-react';
 
-const Navbar = ({ searchValue, setSearchValue }) => {
+const Navbar = ({ searchValue, setSearchValue, onOpenMenu = () => {} }) => {
     const { teacher, isAuthenticated } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
@@ -13,9 +13,17 @@ const Navbar = ({ searchValue, setSearchValue }) => {
     }
 
     return (
-        <header className="sticky top-0 z-30 border-b border-zinc-800 bg-zinc-950/80 px-6 py-4 backdrop-blur">
-            <div className="flex items-center justify-end gap-4">
-                <div className="relative w-full max-w-md">
+        <header className="sticky top-0 z-30 border-b border-zinc-800 bg-zinc-950/80 px-4 py-4 backdrop-blur sm:px-6">
+            <div className="flex items-center gap-3 sm:gap-4">
+                <button
+                    type="button"
+                    onClick={onOpenMenu}
+                    aria-label="Open menu"
+                    className="shrink-0 rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-zinc-200 hover:bg-zinc-800 lg:hidden"
+                >
+                    <Menu className="h-4 w-4" />
+                </button>
+                <div className="relative min-w-0 flex-1 max-w-md">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                     <input
                         type="text"
