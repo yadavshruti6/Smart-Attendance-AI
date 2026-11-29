@@ -4,6 +4,17 @@ const path = require('path');
 const fs = require('fs');
 require('dotenv').config();
 
+// JWT_SECRET must come from the environment — never fall back to a default.
+// Fail fast at boot (same pattern as AgriSense-AI backend/app.py): without
+// this, an unset secret only fails per-request with 401s from jwt.sign /
+// jwt.verify, which is noisy and easy to misdiagnose. See server/.env.example.
+if (!process.env.JWT_SECRET) {
+    throw new Error(
+        'JWT_SECRET is not set. Set JWT_SECRET in the environment or in ' +
+        'server/.env (see server/.env.example) before starting the server.'
+    );
+}
+
 // Ensure upload base directories exist on startup
 ['uploads/teachers', 'uploads/students'].forEach(dir => {
     const fullPath = path.join(__dirname, '..', dir);
