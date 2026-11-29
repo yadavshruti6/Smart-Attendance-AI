@@ -18,6 +18,15 @@ const getDateRange = (date) => {
 exports.takeAttendance = async (req, res) => {
     try {
         const { records, subject, class: className, section } = req.body;
+
+        // Validate records array
+        if (!records || !Array.isArray(records) || records.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Attendance records are required'
+            });
+        }
+
         const today = new Date();
         const { start, end } = getDateRange(today);
 
@@ -268,6 +277,14 @@ exports.takeFaceAttendance = async (req, res) => {
             return res.status(400).json({
                 success: false,
                 message: faceResult.message || 'Face not recognized'
+            });
+        }
+
+        // The face API can report success with no recognised students
+        if (!faceResult.students || faceResult.students.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'No student recognized in the image'
             });
         }
 
