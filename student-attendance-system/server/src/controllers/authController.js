@@ -8,6 +8,14 @@ exports.register = async (req, res) => {
     try {
         const { name, email, password, subject } = req.body;
 
+        // Validate required fields
+        if (!name || !email || !password) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please provide name, email and password'
+            });
+        }
+
         // Check if teacher exists
         const existingTeacher = await Teacher.findOne({ email });
         if (existingTeacher) {
