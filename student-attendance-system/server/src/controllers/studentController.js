@@ -59,6 +59,14 @@ exports.addStudent = async (req, res) => {
     try {
         const { studentId, name, email, class: studentClass, section, faceImage } = req.body;
 
+        // Validate required fields
+        if (!studentId || !name) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please provide student ID and name'
+            });
+        }
+
         // Check if student ID already exists
         const existingStudent = await Student.findOne({ studentId });
         if (existingStudent) {
