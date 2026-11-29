@@ -20,14 +20,15 @@ const App = () => {
   const location = useLocation();
   const { isAuthenticated } = useAuth();
   const [searchValue, setSearchValue] = useState('');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const isAuthPage = location.pathname === '/login' || location.pathname === '/register';
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      {!isAuthPage && isAuthenticated && <Sidebar />}
-      <div className={!isAuthPage && isAuthenticated ? 'pl-72' : ''}>
+      {!isAuthPage && isAuthenticated && <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />}
+      <div className={!isAuthPage && isAuthenticated ? 'lg:pl-72' : ''}>
         {!isAuthPage && isAuthenticated && (
-          <Navbar searchValue={searchValue} setSearchValue={setSearchValue} />
+          <Navbar searchValue={searchValue} setSearchValue={setSearchValue} onOpenMenu={() => setSidebarOpen(true)} />
         )}
         <main className={isAuthPage ? 'min-h-screen' : 'px-6 py-6'}>
         <Routes>
